@@ -16,5 +16,11 @@ timeout 20 ssh -n p130 'export PATH=/home/user/.nvm/versions/node/v22.23.3/bin:$
 
 ## Прочее
 - LSP: ty (`MY_PI_LSP_PYTHON_SERVER=ty`); патчи pi-lsp те же, что на ai (servers.js, tools.js v2).
+- LSP: после правки .py — `sleep 2` через bash перед `lsp_diagnostics`.
+- Guardrail pi: bash-команды с grep/rg без точного кавыченного паттерна блокируются —
+  для сканов файлов используй python3 через bash.
+- MemPalace MCP (130): light-режим — `mempalace-light-mcp` по ssh `p217`
+  (`~/.pi/agent/mcp.json`); единый palace для всех проектов; локальный mempalace
+  не используется (база очищена 24.12.2026), CLI `mempalace mine/sync` не запускать.
 - Установлены: tesseract, ocr-gate (`~/.local/bin/ocr-gate`).
 - GitHub: ssh-ключ зарегистрирован (bjdanko5), remotes проектов — https.

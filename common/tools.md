@@ -18,3 +18,5 @@ Codemode:
 - Первая строка `// @options: {...}`.
 - MemPalace — `tools.mcp__mempalace__palace_query` / `palace_exec` с DSL-командой.
 - Фильтровать вывод до return; не отменять выполняющийся вызов.
+- rg fallback (только если asgrep/LSP/palace не дали ответа):
+  `rg --type py -g '!{.venv,node_modules,__pycache__,.asgrep,.git}' "pattern"`.
