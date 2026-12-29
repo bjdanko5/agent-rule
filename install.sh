@@ -19,7 +19,7 @@ esac
 
 # мягкий pull (офлайн / нет remote — не фатально)
 if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
-  git -C "$ROOT" pull --ff-only >/dev/null 2>&1 || echo "warn: git pull пропущен (офлайн или нет remote)"
+  GIT_TERMINAL_PROMPT=0 git -C "$ROOT" pull --ff-only >/dev/null 2>&1 || echo "warn: git pull пропущен (офлайн или нет доступа)"
 fi
 
 "$ROOT/build.sh" "$HOST" "$OS"
