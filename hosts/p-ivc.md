@@ -1,0 +1,20 @@
+# Хост: p-ivc (192.168.10.130) — рабочие проекты
+
+- Проекты в `/var/www/html`: sbp_mq_dev, sbp_mq, ivc_pay_dev, ivc_pay, test_upk_sb, ivc_track, lsChanges, ivc_pay_apk, zkh_http_api, docker-apache22-1c.
+- git-репо: ivc_pay (+ ivc_pay_dev, worktrees dev/main, bjdanko5/ivc_pay); sbp_mq (+ sbp_mq_dev, worktrees); ivc_pay_apk (main); test_upk_sb (main); ivc_track (main); lsChanges (main, Go+PHP+systemd). НЕ git (git init отложен, единый стандарт): zkh_http_api, docker-apache22-1c.
+- Флоу-регламент: `docs/agent_flows.md` в проектах; стаб-триггер «Флоу агентов» во всех AGENTS.md; запись в «Журнал изменений».
+
+## Запуск pi на 130 (БЫСТРЫЙ ПУТЬ)
+ОДИН bash-вызов → ответ «Запущен» одной строкой → idle. БЕЗ дубль-чека, БЕЗ пост-проверок, БЕЗ дневника для рутинных запусков.
+```bash
+timeout 20 ssh -n p130 'export PATH=/home/user/.nvm/versions/node/v22.23.3/bin:$PATH; cd /var/www/html/<имя> || exit 1; ( setsid sh -c "tail -f /dev/null | pi --mode rpc" </dev/null >>/tmp/pi-<имя>-rpc.log 2>&1 & ); sleep 3; pgrep -f "pi --mode rpc" >/dev/null && echo OK || echo FAIL'
+```
+- ЗАПРЕЩЕНО `cd X && setsid ... &` (подшелл &&-списка держит fd ssh-канала → виснет); только `( cmd & )`.
+- FAIL/NO_DIR — одна короткая строка с сутью.
+- Полная проверка (server.log, /api/sessions, ретест живости, ID сессии) — только по явной просьбе «проверь сессию».
+- Остановка: на 130 `kill -- -<pgid sh -c>` + Shutdown в UI дашборда.
+
+## Прочее
+- LSP: ty (`MY_PI_LSP_PYTHON_SERVER=ty`); патчи pi-lsp те же, что на ai (servers.js, tools.js v2).
+- Установлены: tesseract, ocr-gate (`~/.local/bin/ocr-gate`).
+- GitHub: ssh-ключ зарегистрирован (bjdanko5), remotes проектов — https.
