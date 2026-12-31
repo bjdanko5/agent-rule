@@ -9,6 +9,7 @@
 ```bash
 timeout 20 ssh -n p130 'export PATH=/home/user/.nvm/versions/node/v22.23.3/bin:$PATH; cd /var/www/html/<имя> || exit 1; ( setsid sh -c "tail -f /dev/null | pi --mode rpc" </dev/null >>/tmp/pi-<имя>-rpc.log 2>&1 & ); sleep 3; pgrep -f "pi --mode rpc" >/dev/null && echo OK || echo FAIL'
 ```
+- nvm-бинарники (pi и др.) в non-interactive ssh-сессиях подхватываются из `~/.bashrc` (блок до guard-а `case $- in *i*)`, добавлен 31.12.2026) — `export PATH=...` в командах больше не обязателен, но безвреден.
 - ЗАПРЕЩЕНО `cd X && setsid ... &` (подшелл &&-списка держит fd ssh-канала → виснет); только `( cmd & )`.
 - FAIL/NO_DIR — одна короткая строка с сутью.
 - Полная проверка (server.log, /api/sessions, ретест живости, ID сессии) — только по явной просьбе «проверь сессию».
