@@ -1,3 +1,4 @@
 dist/
 AGENTS.local.md
 *.bak-*
+.asgrep/
