@@ -15,6 +15,8 @@ timeout 20 ssh -n p130 'export PATH=/home/user/.nvm/versions/node/v22.23.3/bin:$
 - Остановка: на 130 `kill -- -<pgid sh -c>` + Shutdown в UI дашборда.
 
 ## Прочее
+- Веб-инструменты: **rustxng** (метапоиск) — URL `http://192.168.10.217:29483/mcp`; **blood-browser** (чтение страниц/рендеринг) — URL `http://192.168.10.217:9222/mcp` + bearer-токен. Локально blood-browser на 130 невозможен (CPU без AVX2) — только через 217.
+- Project trust: `defaultProjectTrust: "always"` в settings.json + все проекты в trust.json — подтверждений доверия нет.
 - LSP: ty (`MY_PI_LSP_PYTHON_SERVER=ty`); патчи pi-lsp те же, что на ai (servers.js, tools.js v2).
 - LSP: после правки .py — `sleep 2` через bash перед `lsp_diagnostics`.
 - Guardrail pi: bash-команды с grep/rg без точного кавыченного паттерна блокируются —
