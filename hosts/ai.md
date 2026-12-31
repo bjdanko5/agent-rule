@@ -1,7 +1,8 @@
 # Хост: ai (192.168.10.217) — AI-hub
 
 - Сервисы: llama.cpp :8080 (локальные LLM), MAX messenger :29484, rustxng, blood-browser, MemPalace MCP-сервер.
-- Роли веб-инструментов: **rustxng** (:29483) — метапоиск (~30 движков); **blood-browser** (:9222 HTTP MCP + stdio) — чтение/рендеринг страниц, скриншоты, формы. Лимитер rustxng выключен (залипал → 429).
+- Роли веб-инструментов: **rustxng** (:29483, loopback 127.0.0.1 с 31.12.2026) — метапоиск; профиль `standard` (ключевые API: wikipedia/github/mdn/npm и т.п.) + **движок `bing`** (общий веб-поиск, работает с этого IP, добавлен в `~/.config/rustxng/settings.toml` 31.12.2026); brave/mojeek/yep/swisscows/duckduckgo_web — не работают (429/captcha/404/сломан парсинг); **blood-browser** (:9222 HTTP MCP + stdio) — чтение/рендеринг страниц, скриншоты, формы; общий веб-поиск через него — только `bing.com/news` (обычные DDG/Yandex/Qwant/ecosia блокируются или пустые). Лимитер rustxng выключен (залипал → 429).
+- rustxng: бинарник `~/.local/bin/rustxng` (v0.70.1), конфиг `~/.config/rustxng/settings.toml`, pidfile `~/.local/state/rustxng/server.pid`, лог `server.log`; в бинарнике 254 движка, профили standard/full/clean; проверка: `rustxng --check-engines --profile standard`.
 - blood-browser: бинарник `~/.local/bin/blood-browser`; **systemd user-unit** `blood-browser.service` (enabled, linger=yes, Restart=on-failure) — `serve --mcp --host 0.0.0.0 --port 9222 --allow-private-networks`, токен в `~/.config/blood-browser/env` (EnvironmentFile); лог `journalctl --user -u blood-browser`.
 - Автозапуск после ребута: blood-browser — systemd user-unit; rustxng — cron `@reboot` + watchdog `*/5` (`~/.local/bin/rustxng-server.sh start`, идемпотентный по pidfile/порту); max-mcp — systemd user-unit `max-mcp-http.service`.
 - pi-пакеты: @spences10/pi-lsp, pi-env, pi-ast-sgrep, @adeildo/pi-compact.
