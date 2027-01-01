@@ -9,3 +9,7 @@
 - LSP: ty (ty server 1.5.0, uv tool), `MY_PI_LSP_PYTHON_SERVER=ty`; патчи pi-lsp: servers.js (ty backend + languageId js), tools.js v2 (ретрай ≤4, conc 4); бэкапы `*.orig-*`.
 - pi-сессии запускаются в `/home/user`; зеркало cwd-правил: `/home/user/AGENTS.md` (миграция в agent-rule отложена — не дублировать его содержимое здесь).
 - GitHub: ключ зарегистрирован (bjdanko5) — push/pull напрямую с 217 работают (проверено 31.12.2026).
+- T3-проекты (решение Бориса 01.01.2027, БЕЗ дублей и новых папок): на 217 живут
+  только «свои» проекты (agent-rule, tmp, basalt);sbp_mq_dev/ivc_pay_dev и остальные
+  рабочие проекты — на p130, видны через линк `p-ivc` (`t3_project_list` с
+  `environmentId`, треды — `t3_thread_list` с `allProjects: true`).

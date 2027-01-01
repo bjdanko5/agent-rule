@@ -27,3 +27,6 @@ timeout 20 ssh -n p130 'export PATH=/home/user/.nvm/versions/node/v22.23.3/bin:$
   не используется (база очищена 24.12.2026), CLI `mempalace mine/sync` не запускать.
 - Установлены: tesseract, ocr-gate (`~/.local/bin/ocr-gate`).
 - GitHub: ssh-ключ зарегистрирован (bjdanko5), remotes проектов — https.
+- T3-проекты (решение Бориса 01.01.2027, БЕЗ дублей): полный список проектов живёт
+  здесь (9 шт., включая dev-папки `sbp_mq_dev`/`ivc_pay_dev` — отдельные проекты,
+  ветка dev). С 217 они видны через линк `p-ivc`; на 217 свои проекты не дублируются.
