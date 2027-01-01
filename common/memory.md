@@ -12,7 +12,9 @@
 - **Дневник агента** (`agent_name: "pi"`):
   - Последние записи: `palace_query({ target: 'diary_read', agent_name: 'pi', last_n: 5 })`
   - По запросу: `palace_query({ target: 'diary_read', agent_name: 'pi', query: '<запрос>' })`
-  - Запись (первые 60 символов латиницей): `palace_exec({ action: 'diary_write', agent_name: 'pi', topic: '<тема>', entry: '<текст>' })`
+  - Запись (первые 60 символов латиницей, БЕЗ пунктуации и символов
+    `:` `+` — иначе «topic contains invalid characters»):
+    `palace_exec({ action: 'diary_write', agent_name: 'pi', topic: '<тема>', entry: '<текст>' })`
   - НЕ `diary_search` — этот target даёт ошибку «unknown target».
   - Итоги значимых сессий — в дневник (room `diary`).
 - **Граф знаний** — запись только через `palace_exec`:
