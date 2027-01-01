@@ -1,12 +1,16 @@
 # Приоритет инструментов
 
-LSP → AST (asgrep) → MemPalace → bash/rg.
+rg — дефолт для **текстового** поиска (один ход, без прогрева); тяжёлые
+инструменты (LSP/AST) включаются только когда нужна **семантика**, а не строка.
 
-Дерево решений:
-- Точечный вопрос (символ, тип, ссылка) → LSP.
-- Массовый паттерн → AST/asgrep_search.
-- Не уверен → MemPalace (FIND/KG).
-- Palace пуст → bash/rg.
+Развилка по типу задачи:
+- Точная строка / паттерн (логи, конфиги, error messages, .md, .json, .toml,
+  non-code файлы) → **rg сразу**.
+- Массовый структурный паттерн в коде (`fn name(...)`, импорты, вызовы) →
+  asgrep_search.
+- Символ, тип, определения, ссылки → LSP.
+- «Что мы знаем о проекте» (факты, прошлые решения) → MemPalace (FIND/KG).
+- Сомнение → rg первым, уточнение — по мере надобности.
 
 Запрещено:
 - bash+rg для проверки типов.
@@ -18,5 +22,4 @@ Codemode:
 - Первая строка `// @options: {...}`.
 - MemPalace — `tools.mcp__mempalace__palace_query` / `palace_exec` с DSL-командой.
 - Фильтровать вывод до return; не отменять выполняющийся вызов.
-- rg fallback (только если asgrep/LSP/palace не дали ответа):
-  `rg --type py -g '!{.venv,node_modules,__pycache__,.asgrep,.git}' "pattern"`.
+- rg-вызовы в bash: `rg --type py -g '!{.venv,node_modules,__pycache__,.asgrep,.git}' "pattern"`.
