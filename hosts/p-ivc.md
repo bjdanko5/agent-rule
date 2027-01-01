@@ -10,6 +10,9 @@
 timeout 20 ssh -n p130 'export PATH=/home/user/.nvm/versions/node/v22.23.3/bin:$PATH; cd /var/www/html/<имя> || exit 1; ( setsid sh -c "tail -f /dev/null | pi --mode rpc" </dev/null >>/tmp/pi-<имя>-rpc.log 2>&1 & ); sleep 3; pgrep -f "pi --mode rpc" >/dev/null && echo OK || echo FAIL'
 ```
 - nvm-бинарники (pi и др.) в non-interactive ssh-сессиях подхватываются из `~/.bashrc` (блок до guard-а `case $- in *i*)`, добавлен 31.12.2026) — `export PATH=...` в командах больше не обязателен, но безвреден.
+- Базлайны local-команд на p-ivc (проверено 02.07.2026, проект 569M): find/du/git
+  status/cat — все <0.2s; bash-таймаут 15s = ×100 запаса, можно ставить без
+  опасений. Сеть (ssh/apt/pip) — по KG-базлайнам отдельно.
 - PATH-ловушка (01.01.2027): `~/.pi/agent/bin` (rg) в PATH текущей сессии берётся из окружения pi/dashboard, а не из rc-файлов. Добавлен `export PATH="$HOME/.pi/agent/bin:$PATH"` в `~/.bashrc` ДО guard-блока — неинтерактивный bash подхватывает rg (проверено: `env -i HOME=$HOME bash -c "source ~/.bashrc; command -v rg"` → rg).
 - ЗАПРЕЩЕНО `cd X && setsid ... &` (подшелл &&-списка держит fd ssh-канала → виснет); только `( cmd & )`.
 - FAIL/NO_DIR — одна короткая строка с сутью.
