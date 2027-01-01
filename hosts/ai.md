@@ -8,6 +8,7 @@
 - pi-пакеты: @spences10/pi-lsp, pi-env, pi-ast-sgrep, @adeildo/pi-compact.
 - LSP: ty (ty server 1.5.0, uv tool), `MY_PI_LSP_PYTHON_SERVER=ty`; патчи pi-lsp: servers.js (ty backend + languageId js), tools.js v2 (ретрай ≤4, conc 4); бэкапы `*.orig-*`.
 - pi-сессии запускаются в `/home/user`; зеркало cwd-правил: `/home/user/AGENTS.md` (миграция в agent-rule отложена — не дублировать его содержимое здесь).
+- PATH-ловушка (01.01.2027): `ssh p217` исполняет **non-login** bash (`$-`=`hBc`; даже `bash -lc` здесь non-login) → `~/.bashrc` guard (`case $- in *i*) return)`) обрывает экспорт `~/.pi/agent/bin` (rg), а `~/.profile`/`~/.bash_profile` не исполняются автоматически. Надёжный путь для неинтерактивных вызовов — явный `export PATH="$HOME/.pi/agent/bin:$PATH"` в команде (как запуск pi на 130). Файлы-фиксы (`.bash_profile` с `. ~/.bashrc`, export в `~/.profile`) добавлены, но на ssh-non-login не действуют — проверено.
 - GitHub: ключ зарегистрирован (bjdanko5) — push/pull напрямую с 217 работают (проверено 31.12.2026).
 - T3-проекты (решение Бориса 01.01.2027, БЕЗ дублей и новых папок): на 217 живут
   только «свои» проекты (agent-rule, tmp, basalt);sbp_mq_dev/ivc_pay_dev и остальные
