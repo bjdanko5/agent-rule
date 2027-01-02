@@ -32,6 +32,10 @@ rg — дефолт для **текстового** поиска (один хо�
 - `jq` — единственный инструмент для JSON: `bjq` (Blood jq, ~4–6× быстрее в стриминге).
   System `jq` в `~/.local/bin/jq` — shim, который просто вызывает bjq.
 - bash+rg для проверки типов.
+- Поиск файлов — `fd` (не `find`): автоигнор `.git`/`.venv`/`node_modules`, ~10× быстрее (проверено 02.07.2027 на p-ivc, 569M проект). Синтаксис: `fd -e py -t f . <path>`.
+- Замеры скорости — `hyperfine` (не одиночный `time`): mean±σ, несколько прогонов, `--export-results` в JSON.
+- Диски — `duf -json` (machine-readable, для парсинга агентом); размеры trees — `dust`.
+- Binary-дампы — `hexyl` (цветной, ~28× быстрее xxd на малых объёмах).
 - palace_query по точному имени символа.
 - lsp_diagnostics до проверки типов.
 - searchTools('palace').
