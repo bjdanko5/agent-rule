@@ -41,3 +41,10 @@
   добавь в запись модели `"input": ["text", "image"]` — иначе pi подставляет
   заглушку `(image omitted: model does not support images)`. После правки — новая
   сессия / перезагрузить окно VS Code.
+- **Копирование из pi при запуске через herdr-сервер (не ssh):** pi не видит
+  SSH-маркеров → xclip пишет в X-буфер хоста, буфер клиентского терминала пуст
+  («copied» — ложная уверенность). Фикс: `PI_CLIPBOARD_OSC52=1` в env
+  `~/.pi/agent/settings.json` — OSC 52 парсится herdr и уходит в буфер клиента
+  (проверено 02.07.2027, цепочка Windows Terminal → herdr → pi на 130).
+- **Копирование в herdr:** copy mode `Ctrl+B [` → `v`/Space → `y`; мышь в pi
+  fullscreen перехватывается pi, drag-копирование herdr внутри pi не работает.
